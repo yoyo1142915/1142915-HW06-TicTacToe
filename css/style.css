@@ -92,4 +92,11 @@ button{font:inherit}
 @media (prefers-reduced-motion:reduce){
   .ghost,.piece,.ripple,.dust,.cell.threat::after{animation-duration:.01s!important;animation-iteration-count:1!important}
   .cell.win .piece{animation:none}
+
 }
+.start{position:fixed;inset:0;z-index:10;display:grid;place-items:center;
+  background:rgba(16,26,46,.94)}
+.start button{font:inherit;font-size:1.4rem;font-weight:700;padding:14px 40px;
+  border:0;border-radius:999px;background:var(--x);color:#0a2a26;cursor:pointer}
+.start button:hover{background:#7ff2e0}
+.start button:focus-visible{outline:3px solid #fff;outline-offset:3px}
