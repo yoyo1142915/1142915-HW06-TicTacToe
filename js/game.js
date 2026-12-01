@@ -221,6 +221,11 @@
   const firstGesture = () => { Sound.unlock(); hintEl.style.visibility = 'hidden';
     ['pointerdown', 'keydown'].forEach(e => document.removeEventListener(e, firstGesture)); };
   ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, firstGesture));
-
+  
+  document.getElementById('btnStart').addEventListener('click', () => {
+  Sound.unlock();
+  document.getElementById('start').remove();
+  hintEl.style.visibility = 'hidden';
+});
   reset();
 })();
