@@ -91,8 +91,9 @@ const Sound = (() => {
   return {
     unlock() {
       init();
-      if (ctx.state === 'suspended') ctx.resume();
-      if (musicOn) startMusic();
+      const go = () => { if (musicOn) startMusic(); };
+      if (ctx.state === 'suspended') ctx.resume().then(go);
+      else go();
     },
     setMusic(on) { musicOn = on; on ? startMusic() : stopMusic(); },
     setSfx(on) { sfxOn = on; },
