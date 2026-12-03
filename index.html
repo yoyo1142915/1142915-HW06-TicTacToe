@@ -4,29 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1142915+HW06 井字棋 Tic-Tac-Toe</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
-<div class="start" id="start">
-  <div class="coin-game">
-    <h2>盲猜硬幣,決定誰先手</h2>
-    <p class="rule">電腦丟出一枚硬幣並蓋住了。猜對的人後手,猜錯的人先手。</p>
-    <div class="stage">
-      <div class="coin-wrap" id="coinWrap">
-        <div class="coin" id="coin">
-          <div class="face front">正</div>
-          <div class="face back">反</div>
+<body>
+  <div class="start" id="start">
+    <div class="coin-game">
+      <h2>盲猜硬幣,決定誰先手</h2>
+      <p class="rule">電腦丟出一枚硬幣並蓋住了。猜對的人後手,猜錯的人先手。</p>
+      <div class="stage">
+        <div class="coin-wrap" id="coinWrap">
+          <div class="coin" id="coin">
+            <div class="face front">正</div>
+            <div class="face back">反</div>
+          </div>
         </div>
+        <div class="cup up" id="cup"></div>
       </div>
-      <div class="cup up" id="cup"></div>
+      <div class="result" id="coinResult">電腦正在丟硬幣…</div>
+      <div class="guess" id="guessBtns">
+        <button id="guessHeads" disabled>正面</button>
+        <button id="guessTails" disabled>反面</button>
+      </div>
+      <button id="btnEnter" class="enter" hidden>進入遊戲</button>
     </div>
-    <div class="result" id="coinResult">電腦正在丟硬幣…</div>
-    <div class="guess" id="guessBtns">
-      <button id="guessHeads" disabled>正面</button>
-      <button id="guessTails" disabled>反面</button>
-    </div>
-    <button id="btnEnter" class="enter" hidden>進入遊戲</button>
   </div>
-</div>
+
+  <main class="app">
+    <h1>1142915+HW06</h1>
+    <p class="subtitle">井字棋:你執 X 先手,電腦執 O 後手(不會輸)</p>
+
+    <div class="status" id="status" role="status" aria-live="polite">輪到你下 X</div>
 
     <div class="board-wrap" id="boardWrap">
       <div class="board can-play" id="board"></div>
@@ -59,8 +66,8 @@
     <p class="hint" id="hint">點一下畫面任何地方即可開始播放背景音樂</p>
   </main>
 
-  <script src="js/sound.js"></script>
-  <script src="js/ai.js"></script>
-  <script src="js/game.js"></script>
+  <script src="js/sound.js?v=2"></script>
+  <script src="js/ai.js?v=2"></script>
+  <script src="js/game.js?v=2"></script>
 </body>
 </html>
