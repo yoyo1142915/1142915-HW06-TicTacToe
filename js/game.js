@@ -222,7 +222,7 @@
     ['pointerdown', 'keydown'].forEach(e => document.removeEventListener(e, firstGesture)); };
   ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, firstGesture));
   
-    /* ---------- 盲猜硬幣:決定先後手 ---------- */
+  /* ---------- 盲猜硬幣:決定先後手 ---------- */
   const startEl = document.getElementById('start');
   const coinWrap = document.getElementById('coinWrap');
   const coinEl = document.getElementById('coin');
