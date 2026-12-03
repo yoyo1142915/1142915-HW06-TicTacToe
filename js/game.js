@@ -222,10 +222,52 @@
     ['pointerdown', 'keydown'].forEach(e => document.removeEventListener(e, firstGesture)); };
   ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, firstGesture));
   
-  document.getElementById('btnStart').addEventListener('click', () => {
-  Sound.unlock();
-  document.getElementById('start').remove();
-  hintEl.style.visibility = 'hidden';
-});
+    /* ---------- 盲猜硬幣:決定先後手 ---------- */
+  const startEl = document.getElementById('start');
+  const coinWrap = document.getElementById('coinWrap');
+  const coinEl = document.getElementById('coin');
+  const cupEl = document.getElementById('cup');
+  const coinResult = document.getElementById('coinResult');
+  const btnEnter = document.getElementById('btnEnter');
+  const guessButtons = document.querySelectorAll('#guessBtns button');
+  const faceName = s => (s === 'heads' ? '正面' : '反面');
+
+  // 電腦丟硬幣,丟完後用杯子蓋住
+  function tossCoin() {
+    coinWrap.classList.add('toss');
+    coinEl.classList.add('spin');
+    setTimeout(() => {
+      coinWrap.classList.remove('toss');
+      coinEl.classList.remove('spin');
+      cupEl.classList.remove('up');
+      coinResult.textContent = '硬幣已經蓋住了,猜猜是正面還是反面?';
+      guessButtons.forEach(b => b.disabled = false);
+    }, 1150);
+  }
+
+  // 玩家猜的永遠是錯的:硬幣一定是玩家沒猜的那一面
+  function guess(choice) {
+    guessButtons.forEach(b => b.disabled = true);
+    Sound.unlock();
+    const actual = choice === 'heads' ? 'tails' : 'heads';
+    coinEl.style.transform = actual === 'heads' ? 'rotateY(0deg)' : 'rotateY(180deg)';
+    Sound.place('O');
+    cupEl.classList.add('lift');
+    setTimeout(() => {
+      coinResult.textContent =
+        `你猜${faceName(choice)},結果是${faceName(actual)}。猜錯了,你先手!`;
+      Sound.draw();
+      btnEnter.hidden = false;
+      btnEnter.focus();
+    }, 700);
+  }
+
+  document.getElementById('guessHeads').addEventListener('click', () => guess('heads'));
+  document.getElementById('guessTails').addEventListener('click', () => guess('tails'));
+  btnEnter.addEventListener('click', () => {
+    startEl.remove();
+    hintEl.style.visibility = 'hidden';
+  });
+  tossCoin();
   reset();
 })();
