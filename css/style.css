@@ -95,8 +95,35 @@ button{font:inherit}
 
 }
 .start{position:fixed;inset:0;z-index:10;display:grid;place-items:center;
-  background:rgba(16,26,46,.94)}
-.start button{font:inherit;font-size:1.4rem;font-weight:700;padding:14px 40px;
+  background:rgba(16,26,46,.96);padding:16px;text-align:center}
+.coin-game{max-width:380px;width:100%}
+.coin-game h2{margin:0 0 6px;font-size:1.6rem}
+.coin-game .rule{margin:0 0 18px;color:var(--muted);font-size:.95rem}
+.stage{position:relative;height:230px;margin-bottom:10px}
+.coin-wrap{position:absolute;left:50%;bottom:16px;width:80px;height:80px;margin-left:-40px;perspective:400px}
+.coin-wrap.toss{animation:toss 1.1s ease-out}
+@keyframes toss{0%{transform:translateY(0)}45%{transform:translateY(-130px)}100%{transform:translateY(0)}}
+.coin{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.coin.spin{animation:spin 1.1s linear}
+@keyframes spin{to{transform:rotateY(1440deg)}}
+.face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
+  font-size:2rem;font-weight:800;color:#5a3d00;backface-visibility:hidden;
+  background:radial-gradient(circle at 35% 30%,#ffe9a3,#e8b53c 60%,#b88416);
+  border:4px solid #c99a2a;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
+.face.back{transform:rotateY(180deg)}
+.cup{position:absolute;left:50%;bottom:8px;width:112px;height:98px;margin-left:-56px;
+  border-radius:56px 56px 10px 10px;
+  background:linear-gradient(160deg,#ff9bb3,var(--o) 55%,#d94b72);
+  box-shadow:0 8px 18px rgba(0,0,0,.4);
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.cup.up{transform:translateY(-190px);opacity:0}
+.cup.lift{transform:translateY(-120px) rotate(-14deg);opacity:0;transition:transform .5s ease,opacity .5s}
+.result{min-height:2.6rem;margin:6px 0 12px;font-size:1.1rem}
+.guess{display:flex;gap:12px;justify-content:center}
+.guess button,.enter{font:inherit;font-size:1.2rem;font-weight:700;padding:12px 30px;
   border:0;border-radius:999px;background:var(--x);color:#0a2a26;cursor:pointer}
-.start button:hover{background:#7ff2e0}
-.start button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.guess button:disabled{opacity:.4;cursor:default}
+.guess button:not(:disabled):hover,.enter:hover{background:#7ff2e0}
+.guess button:focus-visible,.enter:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.enter{margin-top:6px}
+.enter[hidden]{display:none}
